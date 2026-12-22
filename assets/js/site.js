@@ -11,8 +11,8 @@
     leadEndpoint: '',
   };
 
-  /* Nav background, and the phone bar: on after the hero, off at the form */
-  const nav = $('.nav'), bar = $('.bar'), hero = $('.hero'), apply = $('#apply');
+  /* Nav background, and the phone bar: on after the hero, off at the last form */
+  const nav = $('.nav'), bar = $('.bar'), hero = $('.hero'), apply = $('#apply-end');
   const onScroll = () => {
     nav.classList.toggle('is-stuck', scrollY > 30);
     const past = hero.getBoundingClientRect().bottom < innerHeight * 0.6;
@@ -51,47 +51,53 @@
   sim.addEventListener('input', run);
   run();
 
-  /* Application form: validate, notify trackers, open WhatsApp */
-  const form = $('#form'), done = $('#done');
+  /* Application forms (hero and end of page): validate, notify trackers, open WhatsApp */
+  const forms = $$('[data-form]');
   const phoneOk = (v) => /^(?:\+?91|0)?[6-9]\d{9}$/.test(v.replace(/[\s()-]/g, ''));
-  const check = (id, ok) => {
-    const el = $(id);
-    el.setAttribute('aria-invalid', String(!ok));
-    $(`${id}-err`).hidden = ok;
-    return ok ? null : el;
-  };
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(form));
-    const picked = (name) => {
-      $(`#f-${name}-err`).hidden = !!d[name];
-      return d[name] ? null : $(`[name=${name}]`, form);
+  forms.forEach((form) => {
+    const err = (name) => $(`[id$=-${name}-err]`, form);
+    const check = (name, ok) => {
+      const el = $(`[name=${name}]`, form);
+      el.setAttribute('aria-invalid', String(!ok));
+      err(name).hidden = ok;
+      return ok ? null : el;
     };
-    const bad = [
-      check('#f-name', d.name.trim() !== ''), check('#f-phone', phoneOk(d.phone)),
-      picked('who'), picked('start'), picked('attend'),
-    ].find(Boolean);
-    if (bad) { bad.focus(); return; }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const picked = (name) => {
+        err(name).hidden = !!d[name];
+        return d[name] ? null : $(`[name=${name}]`, form);
+      };
+      const bad = [
+        check('name', d.name.trim() !== ''), check('phone', phoneOk(d.phone)),
+        picked('who'), picked('start'), picked('attend'),
+      ].find(Boolean);
+      if (bad) { bad.focus(); return; }
 
-    const text = [
-      'Hi Krish, I want to apply for the 3-month Digital Marketing + AI programme in Faridabad.',
-      `Name: ${d.name.trim()}`, `Phone: ${d.phone.trim()}`,
-      `I am a: ${d.who}`, `Want to start: ${d.start}`, `Can attend in Faridabad: ${d.attend}`,
-    ].join('\n');
-    const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+      const text = [
+        'Hi Krish, I want to apply for the 3-month Digital Marketing + AI programme in Faridabad.',
+        `Name: ${d.name.trim()}`, `Phone: ${d.phone.trim()}`,
+        `I am a: ${d.who}`, `Want to start: ${d.start}`, `Can attend in Faridabad: ${d.attend}`,
+      ].join('\n');
+      const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
-    if (CONFIG.leadEndpoint) {
-      const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^(utm_|fbclid|gclid)/.test(k)));
-      fetch(CONFIG.leadEndpoint, { method: 'POST', keepalive: true, body: JSON.stringify({ ...d, ...utm }) }).catch(() => {});
-    }
-    // Fire only when the Meta Pixel or Google tag is installed on the page
-    if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
-    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead');
+      if (CONFIG.leadEndpoint) {
+        const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^(utm_|fbclid|gclid)/.test(k)));
+        fetch(CONFIG.leadEndpoint, { method: 'POST', keepalive: true, body: JSON.stringify({ ...d, ...utm }) }).catch(() => {});
+      }
+      // Fire only when the Meta Pixel or Google tag is installed on the page
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead');
 
-    $('#done-link').href = link;
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-    window.open(link, '_blank', 'noopener');
+      // One application is enough, so both forms switch to the last step
+      forms.forEach((f) => {
+        f.hidden = true;
+        f.nextElementSibling.hidden = false;
+        $('[data-done-link]', f.nextElementSibling).href = link;
+      });
+      form.nextElementSibling.focus();
+      window.open(link, '_blank', 'noopener');
+    });
   });
 })();

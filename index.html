@@ -187,14 +187,26 @@
         <p class="hero__what">The 3-month offline Digital Marketing + AI course in Faridabad.</p>
         <p class="lead">Not an online course. You work with us on live projects for India&rsquo;s leading brands and startups, and finish with 100% guaranteed placement.*</p>
         <div class="hero__ctas">
-          <a class="btn btn--main" href="#apply">Apply for the founding batch <i aria-hidden="true">&rarr;</i></a>
+          <a class="btn btn--main hero__jump" href="#apply">Apply for the founding batch <i aria-hidden="true">&rarr;</i></a>
           <a class="btn btn--ghost" href="#learn">See what you learn</a>
         </div>
       </div>
-      <div class="duo">
-        <div class="arch arch--k"><img src="assets/img/krish.webp" width="495" height="710" alt="Krish Bhatia, founder of Kre8ify" fetchpriority="high"><p><b>Krish Bhatia</b>Founder, Kre8ify</p></div>
-        <div class="arch arch--s"><img src="assets/img/shivangi.webp" width="700" height="729" alt="Shivangi Narula, personal brand and career mentor"><p><b>Shivangi Narula</b>Career mentor</p></div>
-        <div class="seal" role="img" aria-label="International CPD-certified programme"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><text><textPath href="#ring" textLength="300">INTERNATIONAL · CERTIFIED PROGRAMME · </textPath></text></svg><b aria-hidden="true">CPD</b></div>
+      <div class="hero__form" id="apply">
+    <form class="form" data-form novalidate>
+      <h3>Apply for the founding batch</h3>
+      <div><label class="f" for="a-name">Full name</label><input id="a-name" name="name" autocomplete="name" aria-describedby="a-name-err"><p class="err" id="a-name-err" hidden>Please enter your name.</p></div>
+      <div><label class="f" for="a-phone">WhatsApp number</label><input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="a-phone-err"><p class="err" id="a-phone-err" hidden>Please enter a valid 10-digit Indian mobile number.</p></div>
+      <fieldset><legend>What describes you best?</legend><div class="opts"><label><input type="radio" id="a-who-0" name="who" value="Student"><span>Student</span></label><label><input type="radio" id="a-who-1" name="who" value="Graduate"><span>Graduate</span></label><label><input type="radio" id="a-who-2" name="who" value="Working professional"><span>Working professional</span></label><label><input type="radio" id="a-who-3" name="who" value="Freelancer"><span>Freelancer</span></label><label><input type="radio" id="a-who-4" name="who" value="Business owner"><span>Business owner</span></label></div><p class="err" id="a-who-err" hidden>Please choose one.</p></fieldset>
+      <fieldset><legend>When do you want to start?</legend><div class="opts"><label><input type="radio" id="a-start-0" name="start" value="This month"><span>This month</span></label><label><input type="radio" id="a-start-1" name="start" value="Next month"><span>Next month</span></label><label><input type="radio" id="a-start-2" name="start" value="Just exploring"><span>Just exploring</span></label></div><p class="err" id="a-start-err" hidden>Please choose one.</p></fieldset>
+      <fieldset><legend>Can you attend classes in Faridabad?</legend><div class="opts"><label><input type="radio" id="a-attend-0" name="attend" value="Yes"><span>Yes</span></label><label><input type="radio" id="a-attend-1" name="attend" value="No"><span>No</span></label></div><p class="err" id="a-attend-err" hidden>Please choose one.</p></fieldset>
+      <button class="btn btn--main btn--block" type="submit">Send my application <i aria-hidden="true">&rarr;</i></button>
+      <small>Opens WhatsApp with your answers filled in. Press send there and we take it forward.</small>
+    </form>
+    <div class="form" data-done tabindex="-1" hidden>
+      <h3>One last step</h3>
+      <p>Your application is ready in WhatsApp. Press send there so it reaches us. If WhatsApp did not open, use this button.</p>
+      <a class="btn btn--main btn--block" data-done-link href="https://wa.me/918377916115" target="_blank" rel="noopener">Open WhatsApp</a>
+    </div>
       </div>
     </div>
     <ul class="facts">
@@ -449,7 +461,7 @@
   </div>
 </section>
 
-<section class="section dark apply" id="apply">
+<section class="section dark apply" id="apply-end">
   <div class="wrap apply__grid">
     <div>
       <h2 class="h2">Three months from now, <em>be the one they hire.</em></h2>
@@ -461,20 +473,20 @@
       </ul>
       <p class="apply__wa">Prefer to talk first? WhatsApp <a href="https://wa.me/918377916115?text=Hi%20Krish%2C%20I%20want%20to%20know%20more%20about%20the%20Digital%20Marketing%20%2B%20AI%20programme%20in%20Faridabad.">+91 83779 16115</a></p>
     </div>
-    <form class="form" id="form" novalidate>
+    <form class="form" data-form novalidate>
       <h3>Apply for the founding batch</h3>
-      <div><label class="f" for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" aria-describedby="f-name-err"><p class="err" id="f-name-err" hidden>Please enter your name.</p></div>
-      <div><label class="f" for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="f-phone-err"><p class="err" id="f-phone-err" hidden>Please enter a valid 10-digit Indian mobile number.</p></div>
-      <fieldset><legend>What describes you best?</legend><div class="opts"><label><input type="radio" id="f-who-0" name="who" value="Student"><span>Student</span></label><label><input type="radio" id="f-who-1" name="who" value="Graduate"><span>Graduate</span></label><label><input type="radio" id="f-who-2" name="who" value="Working professional"><span>Working professional</span></label><label><input type="radio" id="f-who-3" name="who" value="Freelancer"><span>Freelancer</span></label><label><input type="radio" id="f-who-4" name="who" value="Business owner"><span>Business owner</span></label></div><p class="err" id="f-who-err" hidden>Please choose one.</p></fieldset>
-      <fieldset><legend>When do you want to start?</legend><div class="opts"><label><input type="radio" id="f-start-0" name="start" value="This month"><span>This month</span></label><label><input type="radio" id="f-start-1" name="start" value="Next month"><span>Next month</span></label><label><input type="radio" id="f-start-2" name="start" value="Just exploring"><span>Just exploring</span></label></div><p class="err" id="f-start-err" hidden>Please choose one.</p></fieldset>
-      <fieldset><legend>Can you attend classes in Faridabad?</legend><div class="opts"><label><input type="radio" id="f-attend-0" name="attend" value="Yes"><span>Yes</span></label><label><input type="radio" id="f-attend-1" name="attend" value="No"><span>No</span></label></div><p class="err" id="f-attend-err" hidden>Please choose one.</p></fieldset>
+      <div><label class="f" for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" aria-describedby="b-name-err"><p class="err" id="b-name-err" hidden>Please enter your name.</p></div>
+      <div><label class="f" for="b-phone">WhatsApp number</label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="b-phone-err"><p class="err" id="b-phone-err" hidden>Please enter a valid 10-digit Indian mobile number.</p></div>
+      <fieldset><legend>What describes you best?</legend><div class="opts"><label><input type="radio" id="b-who-0" name="who" value="Student"><span>Student</span></label><label><input type="radio" id="b-who-1" name="who" value="Graduate"><span>Graduate</span></label><label><input type="radio" id="b-who-2" name="who" value="Working professional"><span>Working professional</span></label><label><input type="radio" id="b-who-3" name="who" value="Freelancer"><span>Freelancer</span></label><label><input type="radio" id="b-who-4" name="who" value="Business owner"><span>Business owner</span></label></div><p class="err" id="b-who-err" hidden>Please choose one.</p></fieldset>
+      <fieldset><legend>When do you want to start?</legend><div class="opts"><label><input type="radio" id="b-start-0" name="start" value="This month"><span>This month</span></label><label><input type="radio" id="b-start-1" name="start" value="Next month"><span>Next month</span></label><label><input type="radio" id="b-start-2" name="start" value="Just exploring"><span>Just exploring</span></label></div><p class="err" id="b-start-err" hidden>Please choose one.</p></fieldset>
+      <fieldset><legend>Can you attend classes in Faridabad?</legend><div class="opts"><label><input type="radio" id="b-attend-0" name="attend" value="Yes"><span>Yes</span></label><label><input type="radio" id="b-attend-1" name="attend" value="No"><span>No</span></label></div><p class="err" id="b-attend-err" hidden>Please choose one.</p></fieldset>
       <button class="btn btn--main btn--block" type="submit">Send my application <i aria-hidden="true">&rarr;</i></button>
       <small>Opens WhatsApp with your answers filled in. Press send there and we take it forward.</small>
     </form>
-    <div class="form" id="done" tabindex="-1" hidden>
+    <div class="form" data-done tabindex="-1" hidden>
       <h3>One last step</h3>
       <p>Your application is ready in WhatsApp. Press send there so it reaches us. If WhatsApp did not open, use this button.</p>
-      <a class="btn btn--main btn--block" id="done-link" href="https://wa.me/918377916115" target="_blank" rel="noopener">Open WhatsApp</a>
+      <a class="btn btn--main btn--block" data-done-link href="https://wa.me/918377916115" target="_blank" rel="noopener">Open WhatsApp</a>
     </div>
   </div>
 </section>
