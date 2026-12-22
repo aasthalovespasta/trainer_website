@@ -54,6 +54,7 @@
   /* Application forms (hero and end of page): validate, notify trackers, open WhatsApp */
   const forms = $$('[data-form]');
   const phoneOk = (v) => /^(?:\+?91|0)?[6-9]\d{9}$/.test(v.replace(/[\s()-]/g, ''));
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
   forms.forEach((form) => {
     const err = (name) => $(`[id$=-${name}-err]`, form);
     const check = (name, ok) => {
@@ -65,20 +66,15 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
-      const picked = (name) => {
-        err(name).hidden = !!d[name];
-        return d[name] ? null : $(`[name=${name}]`, form);
-      };
       const bad = [
         check('name', d.name.trim() !== ''), check('phone', phoneOk(d.phone)),
-        picked('who'), picked('start'), picked('attend'),
+        check('email', emailOk(d.email)),
       ].find(Boolean);
       if (bad) { bad.focus(); return; }
 
       const text = [
         'Hi Krish, I want to apply for the 3-month Digital Marketing + AI programme in Faridabad.',
-        `Name: ${d.name.trim()}`, `Phone: ${d.phone.trim()}`,
-        `I am a: ${d.who}`, `Want to start: ${d.start}`, `Can attend in Faridabad: ${d.attend}`,
+        `Name: ${d.name.trim()}`, `Phone: ${d.phone.trim()}`, `Email: ${d.email.trim()}`,
       ].join('\n');
       const link = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 

@@ -13,7 +13,7 @@ assets/img/            mentor photos, Kre8ify logo, share.jpg (link preview / ad
 
 ## Before running ads
 
-1. **Save your leads.** The form opens WhatsApp with the answers filled in. If someone does not press send, you do not get the lead. Put a webhook URL in `leadEndpoint` in `assets/js/site.js` and every application is also sent there, with its UTM tags.
+1. **Save your leads.** The form asks for name, phone and email, then opens WhatsApp with them filled in. If someone does not press send, you do not get the lead. Put a webhook URL in `leadEndpoint` in `assets/js/site.js` and every application is also sent there, with its UTM tags.
 2. **Add tracking.** Paste the Meta Pixel and Google tag at the marker in `<head>`. The form already fires `Lead` and `generate_lead`.
 3. **Check the placement claim.** "100% guaranteed placement*" appears in the page text, meta description and FAQ data. Have the written terms ready. If you need a softer line, search `index.html` for `placement` and use "placement support".
 4. **Set the full address** of `share.jpg` in the `og:image` tag once the domain is live.
