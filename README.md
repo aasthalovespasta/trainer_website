@@ -23,6 +23,5 @@ If you edit an FAQ answer, edit it in the JSON-LD block too.
 
 ## Campus photos
 
-The campus section shows an illustration until real photos are ready. To swap it, put the photos in `assets/img/`
-and replace the `<svg class="scene">` in `index.html` with
-`<div class="photos"><img src="assets/img/campus-1.webp" alt="..."> ...</div>` (three photos fill the grid).
+`assets/img/campus-1.webp` to `campus-4.webp` show &work, Sector 15. They come from its public listing on
+coworkingers.com, so get &work's written permission before using them in ads, or replace the files with your own photos.
